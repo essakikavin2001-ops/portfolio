@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Writer Portfolio</title>
+  <style>
+      * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #1f1c2c, #928dab);
+      color: #fff;
+      line-height: 1.6;
+    }
+    header {
+      padding: 40px 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.4);
+    }
+    header h1 {
+      font-size: 3rem;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #ddd;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #111;
+      padding: 10px 0;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    nav a:hover {
+      color: #f0a500;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .typing {
+      color: #f0a500;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .card {
+      background: #2e2b4f;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .typing {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Essaki Kavin</h1>
+      <p class="typing">I'm a <span id="typed"></span></p>
+    </div>
+  </header>
+      
+  <nav>
+    <a href="#about">About</a>
+    <a href="#works">Works</a>
+    <a href="#experience">Experience</a>
+    <a href="#music">Music</a>
+    <a href="#contact">Contact</a>
+    <a href="#education">Education</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>I am a writer, storyteller, content writer, lyricist, and an aspiring filmmaker. Writing is not just my craft but my way of giving life to emotions, dreams, and imagination. Whether it’s weaving short stories, penning soulful lyrics, creating engaging content, or shaping powerful narratives for films, I strive to connect with people through words. Every story I write reflects a part of me and my vision of the world, and as I grow toward filmmaking, I aspire to bring these stories to life on screen.</p>
+    </div>
+  </section>
+
+  <section id="works">
+    <h2>My Works</h2>
+    <div class="card">
+      <h3>🖋️ Story: *The Boy and the Dream King*</h3>
+      <p>A young boy meets the Dream King in his sleep and questions whether dreams are real...</p>
+    </div>
+    <div class="card">
+      <h3>🎬 Film Script: *Rights of transgender*</h3>
+      <p>A courageous transgender nurse battles for equality...</p>
+    </div>
+  </section>
+  <section id="music">
+    <h2>My Music</h2>
+    <div class="card">
+      <p>🎧 Listen to one of my lyrical demos:</p>
+      <audio controls>
+  <source src="yaaro-aval-final.mp3" type="audio/mpeg">
+</audio>
+    </div>
+  </section>
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="card">
+      <h3>Content Writer – Freelance(Company-AuraTech(for two months))</h3>
+      <p>Worked on blogs, articles, and creative content for different clients across niches including technology, lifestyle, and film-related content.</p>
+    </div>
+    <div class="card">
+      <h3>Lyricist – Independent Projects</h3>
+      <p>Written and composed lyrics for independent music demos, blending emotions with rhythm and storytelling.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p>📧 Email: <a href="mailto:essakikavin2001@gmail.com" style="color: #0066cc;">essakikavin2001@gmail.com</a></p>
+      <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/essaki-kavin-16a361243" style="color: #0066cc;">Essaki Kavin</a></p>
+    </div>
+  </section>
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <h3>🎓 Master of Science in Cyber Security</h3>
+    <p><strong>Manonmaniam Sundaranar University</strong> | 06/2023 – 04/2025</p>
+    <p>Tirunelveli, India</p>
+  </div>
+
+  <div class="card">
+    <h3>🎓 Bachelor of Science in Information Technology</h3>
+    <p><strong>Sadakathullah Appa College</strong> | 06/2020 – 04/2023</p>
+    <p>Tirunelveli, India</p>
+  </div>
+</section>
+  <footer>
+    &copy; 2025 Essaki Kavin. All rights reserved.
+  </footer>
+
+  <script>
+    const words = ["Writer", "Storyteller", "Lyricist", "Screenplay writer"];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let currentText = "";
+    let isDeleting = false;
+    const typed = document.getElementById("typed");
+
+    function type() {
+      const fullText = words[wordIndex];
+      if (isDeleting) {
+        currentText = fullText.substring(0, charIndex--);
+      } else {
+        currentText = fullText.substring(0, charIndex++);
+      }
+      typed.innerHTML = currentText;
+      if (!isDeleting && charIndex === fullText.length) {
+        isDeleting = true;
+        setTimeout(type, 1000);
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(type, 500);
+      } else {
+        setTimeout(type, isDeleting ? 50 : 100);
+      }
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      type();
+    });
+  </script>
+
+</body>
+</html>
